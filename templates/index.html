@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Animal Classification</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-paw"></i>
+                <span>AniVision AI</span>
+            </div>
+            <h1>Nhận Diện Động Vật Hoang Dã</h1>
+            <p>Sử dụng Deep Learning để phân loại 10 loài động vật chính xác</p>
+        </header>
+
+        <main class="dashboard">
+            <section class="glass-card upload-section">
+                <h2><i class="fa-solid fa-cloud-arrow-up"></i> Tải ảnh lên</h2>
+                
+                <div class="drop-zone" id="dropZone">
+                    <div class="drop-zone-content" id="dropZoneContent">
+                        <i class="fa-regular fa-image"></i>
+                        <p>Kéo thả ảnh hoặc click để chọn</p>
+                        <span class="file-hint">Hỗ trợ: JPG, PNG, JPEG</span>
+                    </div>
+                    <img id="imagePreview" class="image-preview hidden" src="" alt="Preview">
+                    <input type="file" id="fileInput" accept="image/*" hidden>
+                </div>
+
+                <button id="predictBtn" class="btn-primary" disabled>
+                    <span class="btn-text">Phân tích ngay</span>
+                    <i class="fa-solid fa-bolt"></i>
+                </button>
+            </section>
+
+            <section class="glass-card result-section">
+                <div id="loadingState" class="state-view hidden">
+                    <div class="loader"></div>
+                    <p>Đang trích xuất đặc trưng CNN...</p>
+                </div>
+
+                <div id="emptyState" class="state-view">
+                    <img src="https://cdn-icons-png.flaticon.com/512/7486/7486747.png" alt="AI" width="100" style="opacity: 0.5;">
+                    <p>Kết quả phân tích sẽ hiển thị tại đây</p>
+                </div>
+
+                <div id="resultState" class="state-view hidden">
+                    <div class="top-prediction">
+                        <span class="label">Dự đoán tốt nhất:</span>
+                        <h2 id="resultName">--</h2>
+                        <div class="confidence-badge">
+                            <i class="fa-solid fa-check-circle"></i>
+                            <span id="resultProb">0%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <canvas id="probChart"></canvas>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/static/script.js"></script>
+</body>
+</html>
