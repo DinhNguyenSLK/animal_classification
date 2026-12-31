@@ -1,0 +1,28 @@
+# Environment & secrets
+.env
+*.env
+.venv/
+venv/
+
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Logs
+*.log
+output/logs/
+
+# Datasets & model checkpoints
+data/
+new/
+output/model/
+*.pt
+*.pth
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

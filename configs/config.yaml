@@ -1,0 +1,15 @@
+# config.yaml
+training:
+  num_epochs: 5
+  num_workers: 2
+  batch_size: 32
+  num_classes: 10
+  lr: 0.005
+dataset:
+  root: '../data'
+checkpoint:
+  path: '../output/model'
+logs:
+  path: '../output/logs'
+evaluation:
+  path: '../output/evaluation'
